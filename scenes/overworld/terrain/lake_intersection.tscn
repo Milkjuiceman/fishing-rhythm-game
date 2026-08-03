@@ -210,7 +210,7 @@ script = ExtResource("10_pdbi5")
 target_scene_path = "uid://d1gbvvjs6x8n1"
 target_spawn_point = "fjord_boat_spawnpoint_a"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BoatTransitions/Area2"]
+[node name="FjordArea" type="CollisionShape3D" parent="BoatTransitions/Area2" groups=["quest_objectives"]]
 transform = Transform3D(0.91636276, 0, -0.40034902, 0, 1, 0, 0.40034902, 0, 0.91636276, 93.58667, -3.9146423, 29.943054)
 shape = SubResource("BoxShape3D_xf1v0")
 
@@ -220,7 +220,7 @@ script = ExtResource("10_pdbi5")
 target_scene_path = "uid://qf68cvoclw5k"
 target_spawn_point = "mine_boat_spawnpoint_a"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BoatTransitions/Area3"]
+[node name="MineArea" type="CollisionShape3D" parent="BoatTransitions/Area3" groups=["quest_objectives"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.74939, -3.9146423, 29.943054)
 shape = SubResource("BoxShape3D_xf1v0")
 
@@ -230,7 +230,7 @@ script = ExtResource("10_pdbi5")
 target_scene_path = "uid://cnsrrlfnxcxuq"
 target_spawn_point = "delta_boat_spawnpoint_a"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BoatTransitions/Area4"]
+[node name="DeltaArea" type="CollisionShape3D" parent="BoatTransitions/Area4" groups=["quest_objectives"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.74939, -3.9146423, 29.943054)
 shape = SubResource("BoxShape3D_xf1v0")
 
@@ -1745,7 +1745,7 @@ npc_id = "tim"
 dialogueUI = NodePath("../../../dialogue_ui")
 questPopup = NodePath("../../../assignment_popup_ui")
 
-[node name="PrimateLeaderNPC" type="Sprite3D" parent="Buildings/Docks/MainDock"]
+[node name="PrimateLeaderNPC" type="Sprite3D" parent="Buildings/Docks/MainDock" groups=["quest_objectives"]]
 transform = Transform3D(0.0040857247, 0, 0.0028821616, 0, 0.0050000004, 0, -0.0028821616, 0, 0.0040857247, 0.89043427, 0.33562756, 1.010231)
 pixel_size = 1.0
 billboard = 2
@@ -1757,7 +1757,7 @@ texture = ExtResource("20_hwo30")
 [node name="Area3D" type="Area3D" parent="Buildings/Docks/MainDock"]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="sphere" type="CollisionShape3D" parent="Buildings/Docks/MainDock/Area3D"]
+[node name="Quest5" type="CollisionShape3D" parent="Buildings/Docks/MainDock/Area3D"]
 transform = Transform3D(4.81, 0, 0, 0, 4.81, 0, 0, 0, 4.81, 0, -0.35, 0)
 shape = SubResource("SphereShape3D_0g024")
 
@@ -1782,7 +1782,7 @@ npc_id = "george"
 dialogueUI = NodePath("../../../dialogue_ui")
 questPopup = NodePath("../../../assignment_popup_ui")
 
-[node name="PrimateLeaderNPC" type="Sprite3D" parent="Buildings/Docks/SmallDock"]
+[node name="GeorgeNPC" type="Sprite3D" parent="Buildings/Docks/SmallDock" groups=["quest_objectives"]]
 transform = Transform3D(0.04902869, 0, 0.034585945, 0, 0.06, 0, -0.034585945, 0, 0.04902869, -3.7023926, 4.058958, 2.33667)
 pixel_size = 1.0
 billboard = 2
@@ -1819,7 +1819,7 @@ npc_id = "chad"
 dialogueUI = NodePath("../../../dialogue_ui")
 questPopup = NodePath("../../../assignment_popup_ui")
 
-[node name="TheodoreNPC" type="Sprite3D" parent="Buildings/Docks/MarketDock"]
+[node name="BobNPC" type="Sprite3D" parent="Buildings/Docks/MarketDock" groups=["quest_objectives"]]
 transform = Transform3D(-0.043333437, 0, -0.03056841, 0, 0.05303031, 0, 0.03056841, 0, -0.043333437, -3.8406982, 3.5535536, 1.265564)
 pixel_size = 1.0
 billboard = 2
@@ -1911,7 +1911,7 @@ transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 transform = Transform3D(4.81, 0, 0, 0, 4.81, 0, 0, 0, 4.81, 0, -0.35, 0)
 shape = SubResource("SphereShape3D_tdqce")
 
-[node name="PrimateLeaderNPC" type="Sprite3D" parent="Tower1Dock"]
+[node name="ChadNPC" type="Sprite3D" parent="Tower1Dock" groups=["quest_objectives"]]
 transform = Transform3D(0.0040857256, 0, 0.0028821616, 0, 0.005000001, 0, -0.0028821616, 0, 0.0040857256, 0.86846924, 0.33562756, 0.7247124)
 pixel_size = 1.0
 billboard = 2

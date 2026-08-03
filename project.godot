@@ -49,6 +49,7 @@ import/blender/enabled=false
 [global_group]
 
 interactable_objects=""
+quest_objectives=""
 
 [input]
 

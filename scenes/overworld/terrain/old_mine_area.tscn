@@ -882,11 +882,11 @@ script = ExtResource("15_vwtt7")
 target_scene_path = "uid://c4i3rthdmlqxo"
 target_spawn_point = "lake_intersection_boat_spawnpoint_d"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="IntersectionArea3" type="CollisionShape3D" parent="Area3D" groups=["quest_objectives"]]
 transform = Transform3D(0.8544588, 0, -0.51951915, 0, 1, 0, 0.51951915, 0, 0.8544588, 1446.2399, 13.459967, 1367.4106)
 shape = SubResource("BoxShape3D_a348i")
 
-[node name="BossSpawner" type="Node3D" parent="."]
+[node name="MineBossSpawner" type="Node3D" parent="." groups=["quest_objectives"]]
 transform = Transform3D(0.028600072, 0, 0.02017515, 0, 0.035000004, 0, -0.02017515, 0, 0.028600072, 455.67255, 13.479, 526.6994)
 script = ExtResource("16_6a3t5")
 rippling_water_scene = ExtResource("17_2od2a")

@@ -350,7 +350,7 @@ target_spawn_point = "lake_intersection_boat_spawnpoint_c"
 transform = Transform3D(0.6819984, 0, -0.7313537, 0, 1, 0, 0.7313537, 0, 0.6819984, 44.921337, -6.73983, 34.22908)
 shape = SubResource("BoxShape3D_q4ofs")
 
-[node name="BossSpawner" type="Node3D" parent="."]
+[node name="DeltaBoss" type="Node3D" parent="." groups=["quest_objectives"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 917.51245, -6.488, 913.01074)
 script = ExtResource("17_jc4vh")
 rippling_water_scene = ExtResource("18_xcqrf")

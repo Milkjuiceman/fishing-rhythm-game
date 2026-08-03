@@ -1,15 +1,18 @@
-[gd_resource type="StandardMaterial3D" load_steps=5 format=3 uid="acg_vc2oa8pk"]
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3 uid="uid://dhqoddiy2gw6m"]
 
-[ext_resource type="Texture2D" uid="uid://acg_vpk0791b" id="Color" path="./Plastic011_2K-JPG_Color.jpg"]
-[ext_resource type="Texture2D" uid="uid://acg_f9i2tpko" id="Displacement" path="./Plastic011_2K-JPG_Displacement.jpg"]
-[ext_resource type="Texture2D" uid="uid://acg_pzf2oel4" id="Roughness" path="./Plastic011_2K-JPG_Roughness.jpg"]
-[ext_resource type="Texture2D" uid="uid://acg_lyzd5gfq" id="NormalGL" path="./Plastic011_2K-JPG_NormalGL.jpg"]
+[ext_resource type="Texture2D" uid="uid://cknxk2lbvf5lv" path="res://assets/textures/Grey/Plastic011_2K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://b58tulkvdwjrs" path="res://assets/textures/Grey/Plastic011_2K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://cjst4yv2kc4vf" path="res://assets/textures/Grey/Plastic011_2K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://hfm46k2x8lhe" path="res://assets/textures/Grey/Plastic011_2K-JPG_Roughness.jpg" id="Roughness"]
+
 [resource]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.5882353)
 albedo_texture = ExtResource("Color")
 roughness_texture = ExtResource("Roughness")
 roughness_texture_channel = 4
-normal_texture = ExtResource("NormalGL")
 normal_enabled = true
-heightmap_texture = ExtResource("Displacement")
-heightmap_scale = 1.0
+normal_texture = ExtResource("NormalGL")
 heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("Displacement")

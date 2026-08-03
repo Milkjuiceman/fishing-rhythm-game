@@ -157,7 +157,7 @@ script = ExtResource("6_gir7d")
 target_scene_path = "uid://c4i3rthdmlqxo"
 target_spawn_point = "lake_intersection_boat_spawnpoint_b"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BoatTransitions/Area1"]
+[node name="IntersectionArea2" type="CollisionShape3D" parent="BoatTransitions/Area1" groups=["quest_objectives"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.74939, -3.9146423, 29.943054)
 shape = SubResource("BoxShape3D_q6ibi")
 
