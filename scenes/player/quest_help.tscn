@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://cmu4eabvkyj35"]
+
+[ext_resource type="Texture2D" uid="uid://chv7mm30lcs2i" path="res://assets/ui/fish_notification.png" id="1_6fvd5"]
+[ext_resource type="Script" uid="uid://80oojmstimxx" path="res://scenes/player/arrow.gd" id="2_6kho4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvxji"]
+transparency = 1
+depth_draw_mode = 1
+albedo_color = Color(1, 1, 1, 0.5882353)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lvxji"]
+material = SubResource("StandardMaterial3D_lvxji")
+radius = 0.2
+height = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p47bc"]
+transparency = 1
+depth_draw_mode = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lvxji"]
+material = SubResource("StandardMaterial3D_p47bc")
+top_radius = 0.0
+bottom_radius = 0.3
+height = 1.0
+
+[node name="QuestHelp" type="Node3D"]
+visible = false
+
+[node name="FishingNotification" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4143243, 0)
+visible = false
+pixel_size = 0.02
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("1_6fvd5")
+
+[node name="Arrow" type="MeshInstance3D" parent="." node_paths=PackedStringArray("fish_not")]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 0, 0.9999999, -4.3711385e-08, 0, 0, 0, 0.9999998, 0, 2.3599958, 0)
+mesh = SubResource("CapsuleMesh_lvxji")
+skeleton = NodePath("../..")
+script = ExtResource("2_6kho4")
+fish_not = NodePath("../FishingNotification")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arrow"]
+transform = Transform3D(1, 3.5527137e-15, 0, -7.1054274e-15, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.4803382, 0)
+mesh = SubResource("CylinderMesh_lvxji")

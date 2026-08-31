@@ -4,6 +4,7 @@ var curr_quest = QuestManager.current_quest_id
 var direction
 var objectives
 var scene_path
+@export var fish_not : Node
 
 
 # Called when the node enters the scene tree for the first time.
@@ -38,6 +39,9 @@ func get_quest_location(quest_id: String) -> Vector3:
 		"q3":
 			return get_objective("TheodoreNPC").global_position
 		"q5":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
@@ -125,6 +129,9 @@ func get_quest_location(quest_id: String) -> Vector3:
 				return get_objective("IntersectionArea1").global_position
 			return get_objective("DeltaBoss").global_position
 		_:
+			if is_visible_in_tree():
+				fish_not.show()
+				self.hide()
 			return global_position # fallback if no quest exists
 			
 			
@@ -134,3 +141,11 @@ func get_objective(objective_name: String) -> Node3D:
 			return objective
 			
 	return null
+	
+func toggle_notification() -> void:
+	if is_visible_in_tree():
+		fish_not.show()
+		self.hide()
+	else:
+		fish_not.hide()
+		self.show()

@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://dybxaunemw6te"]
+[gd_scene load_steps=9 format=3 uid="uid://dybxaunemw6te"]
 
 [ext_resource type="Script" uid="uid://b2ot1plk7dc8y" path="res://scripts/ui/quests_ui.gd" id="1_04sey"]
 [ext_resource type="Theme" uid="uid://dokp163ntldau" path="res://assets/ui/ui_text.tres" id="2_6isj2"]
 [ext_resource type="Texture2D" uid="uid://dvcpvnsgixgq2" path="res://assets/ui/quest_screen.png" id="2_rlou3"]
 [ext_resource type="FontFile" uid="uid://ck56mhgaima2j" path="res://assets/fonts/PixelOperator-Bold.ttf" id="4_brd74"]
+[ext_resource type="Texture2D" uid="uid://cgp8hj30tiiyd" path="res://assets/ui/main_menu_button.png" id="5_3qauv"]
+[ext_resource type="Script" uid="uid://difi2wcupw602" path="res://scenes/ui/quest_help.gd" id="5_brd74"]
 [ext_resource type="Texture2D" uid="uid://bceakx5tyckqt" path="res://assets/ui/player_quest_icon.png" id="5_rlou3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rlou3"]
@@ -64,6 +66,24 @@ text = "Current Ouest:"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel"]
+position = Vector2(304, 218)
+texture = ExtResource("5_3qauv")
+
+[node name="QuestHelpToggle" type="Label" parent="Panel/Sprite2D"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.54700005
+anchor_right = 0.5
+anchor_bottom = 0.587
+offset_left = -169.5
+offset_top = -26.504002
+offset_right = 37.5
+offset_bottom = -4.7840004
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_brd74")
+script = ExtResource("5_brd74")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(41, 47)
