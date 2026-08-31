@@ -17,7 +17,7 @@ func _ready() -> void:
 	pass
 	
 func _input(event):
-	if event.is_action_pressed("questhelp_toggle")and !flag:
+	if event.is_action_pressed("questhelp_toggle") and !flag:
 		position.x = -83.0
 		scale.x = .82
 		text = "Press E to remove Quest help."

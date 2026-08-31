@@ -91,9 +91,9 @@ func update_score(accuracy: float, i: int) -> void:
 			score += 12
 			
 	if i >= 2:
-		side = 1
-	else:
 		side = 0
+	else:
+		side = 1
 
 	# Emit the signal with the rating
 	emit_signal("rating_hit", rating, side)
