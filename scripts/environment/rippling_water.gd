@@ -22,7 +22,7 @@ const DEFAULT_RHYTHM_SCENE_PATH: String = "res://scenes/musiclevel/rhythm_level.
 @export var water_height: float = 0.0
 @export_range(0.1, 10.0) var respawn_delay: float = 2.0
 
-@onready var fish_rotation_root: Node3D = $fish_rotation_root
+@onready var fish_rotation_root: Node3D = get_node_or_null("fish_rotation_root")
 
 # ========================================
 # RUNTIME STATE

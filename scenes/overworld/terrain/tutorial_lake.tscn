@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=3 uid="uid://bxa7vkfck6ybn"]
+[gd_scene load_steps=53 format=3 uid="uid://bxa7vkfck6ybn"]
 
 [ext_resource type="Script" uid="uid://b54jrqyjgxk7s" path="res://scripts/levels/tutorial_level.gd" id="1_j1cte"]
 [ext_resource type="Script" uid="uid://0sijhong0njw" path="res://addons/zylann.hterrain/hterrain.gd" id="2_ca3h6"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://ce4v05iayj5lp" path="res://scripts/environment/rhythm_level_entry.gd" id="17_cdd1p"]
 [ext_resource type="PackedScene" uid="uid://bbnav5dlmcc3r" path="res://scenes/overworld/interactableObjects/dock.tscn" id="17_ywjkn"]
 [ext_resource type="Script" uid="uid://0rwk7tajftlx" path="res://scripts/npcs/npc.gd" id="18_c03w6"]
+[ext_resource type="PackedScene" uid="uid://bbju2045aprj7" path="res://scenes/overworld/SecretBoss.tscn" id="18_igjvj"]
 [ext_resource type="PackedScene" uid="uid://blo0u5bipu4m" path="res://scenes/overworld/environmentObjects/trees/tree.tscn" id="19_s87os"]
 [ext_resource type="Texture2D" uid="uid://c2ntpig1e4d1p" path="res://assets/ui/enter_prompt.png" id="20_3a54u"]
 [ext_resource type="Texture2D" uid="uid://cqvxgf0tkkyqo" path="res://assets/ui/Popup_Red.png" id="20_cdd1p"]
@@ -202,6 +203,15 @@ rippling_water_scene = ExtResource("15_yq4oh")
 use_lifetime = true
 lifetime = 10.0
 require_quest_id = "q4"
+rhythm_levels = Array[ExtResource("17_cdd1p")]([SubResource("Resource_1it6v")])
+
+[node name="SecretWaterSpawner" type="Node3D" parent="FishSpawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 298.43365, 5, 239.54755)
+script = ExtResource("16_5oyo0")
+rippling_water_scene = ExtResource("18_igjvj")
+spawn_radius = 1.0
+spawn_delay = 10.0
+require_quest_id = "q2"
 rhythm_levels = Array[ExtResource("17_cdd1p")]([SubResource("Resource_1it6v")])
 
 [node name="Quest2" type="Node3D" parent="FishSpawners" groups=["quest_objectives"]]
