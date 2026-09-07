@@ -206,7 +206,7 @@ require_quest_id = "q4"
 rhythm_levels = Array[ExtResource("17_cdd1p")]([SubResource("Resource_1it6v")])
 
 [node name="SecretWaterSpawner" type="Node3D" parent="FishSpawners"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 298.43365, 5, 239.54755)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 848.4025, 5.0000153, 141.9855)
 script = ExtResource("16_5oyo0")
 rippling_water_scene = ExtResource("18_igjvj")
 spawn_radius = 1.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://b2wfv8d8difg7"]
+[gd_scene load_steps=26 format=3 uid="uid://b2wfv8d8difg7"]
 
 [ext_resource type="Script" uid="uid://dd55lo8ujl8ce" path="res://rhythm/Tutorial/tutorial_rhythm_section.gd" id="1_5c48a"]
 [ext_resource type="Script" uid="uid://q76gfekpe0wh" path="res://rhythm/Tutorial/tutorial_handler.gd" id="1_rgyhb"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://5p8scmggob1k" path="res://scenes/musiclevel/parts/camera_3d.tscn" id="11_ywm1q"]
 [ext_resource type="Script" uid="uid://b5shoky24jrh2" path="res://rhythm/Tutorial/tutorial_reel_in_timer.gd" id="13_06qck"]
 [ext_resource type="PackedScene" uid="uid://duxiqk4m8gcax" path="res://scenes/musiclevel/note.tscn" id="13_scpox"]
+[ext_resource type="Texture2D" uid="uid://djd61shau52lo" path="res://assets/ui/Reel_In_Notification.png" id="14_prion"]
 [ext_resource type="Gradient" uid="uid://b0k4nwegac6o6" path="res://assets/underwater/note_ior_gradient.tres" id="14_ulscm"]
 [ext_resource type="Script" uid="uid://unnwtwhhk2i1" path="res://rhythm/Tutorial/tutorial_note_holder.gd" id="15_5c48a"]
 [ext_resource type="Texture2D" uid="uid://buppebgksadkt" path="res://assets/underwater/flat_sphere.png" id="15_hxshu"]
@@ -203,7 +204,6 @@ offset_top = 89.0
 offset_right = 473.0
 offset_bottom = 105.0
 theme_override_fonts/font = ExtResource("6_rmak0")
-text = "Hit enter to reel it in early! "
 
 [node name="ReelInTimer" type="ProgressBar" parent="HUD/EnterPrompt" node_paths=PackedStringArray("referee")]
 layout_mode = 0
@@ -216,6 +216,11 @@ max_value = 5.0
 show_percentage = false
 script = ExtResource("13_06qck")
 referee = NodePath("../../../MusicPlayer/Referee")
+
+[node name="ReelInPrompt" type="Sprite2D" parent="HUD/EnterPrompt"]
+position = Vector2(101, -11.000002)
+scale = Vector2(1.05625, 0.6375)
+texture = ExtResource("14_prion")
 
 [node name="Camera3D" parent="." instance=ExtResource("11_ywm1q")]
 transform = Transform3D(-1, -5.3822838e-08, 6.889009e-08, 0, 0.7880108, 0.6156615, -8.742278e-08, 0.6156615, -0.7880108, 0, 4, 2)

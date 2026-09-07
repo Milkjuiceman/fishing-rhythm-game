@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://ddpaivoa0dwx4"]
+[gd_scene load_steps=24 format=3 uid="uid://ddpaivoa0dwx4"]
 
 [ext_resource type="Script" uid="uid://byo7uejl3thyh" path="res://scripts/musiclevel/temp_rhythm_section.gd" id="1_spddl"]
 [ext_resource type="Script" uid="uid://cv8fisjdi0j2a" path="res://rhythm/judge.gd" id="2_21ils"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://ye1i5dg7dl5p" path="res://scripts/musiclevel/score.gd" id="9_f4g5e"]
 [ext_resource type="Script" uid="uid://b1e7ct5a3sydo" path="res://scripts/musiclevel/rating_area.gd" id="10_qnl3g"]
 [ext_resource type="Script" uid="uid://csotod2yj5dy6" path="res://scripts/musiclevel/reel_in_timer.gd" id="11_x2ka0"]
+[ext_resource type="Texture2D" uid="uid://djd61shau52lo" path="res://assets/ui/Reel_In_Notification.png" id="12_21ils"]
 [ext_resource type="PackedScene" uid="uid://5p8scmggob1k" path="res://scenes/musiclevel/parts/camera_3d.tscn" id="12_o1v5l"]
 [ext_resource type="Script" uid="uid://c2yxm6eo8xk0" path="res://scripts/musiclevel/note_holder.gd" id="13_r0rul"]
 [ext_resource type="PackedScene" uid="uid://duxiqk4m8gcax" path="res://scenes/musiclevel/note.tscn" id="14_4u0nr"]
@@ -188,7 +189,6 @@ offset_top = 89.0
 offset_right = 473.0
 offset_bottom = 105.0
 theme_override_fonts/font = ExtResource("6_61s81")
-text = "Hit enter to reel it in early! "
 
 [node name="ReelInTimer" type="ProgressBar" parent="HUD/EnterPrompt" node_paths=PackedStringArray("referee")]
 layout_mode = 0
@@ -201,6 +201,11 @@ max_value = 5.0
 show_percentage = false
 script = ExtResource("11_x2ka0")
 referee = NodePath("../../../MusicPlayer/Referee")
+
+[node name="ReelInPrompt" type="Sprite2D" parent="HUD/EnterPrompt"]
+position = Vector2(101, -11.000002)
+scale = Vector2(1.05625, 0.6375)
+texture = ExtResource("12_21ils")
 
 [node name="Camera3D" parent="." instance=ExtResource("12_o1v5l")]
 transform = Transform3D(-1, -5.3822838e-08, 6.889009e-08, 0, 0.7880108, 0.6156615, -8.742278e-08, 0.6156615, -0.7880108, 0, 4, 2)
