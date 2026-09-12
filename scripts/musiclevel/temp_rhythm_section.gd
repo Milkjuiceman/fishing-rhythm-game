@@ -55,7 +55,7 @@ func _safety_check() -> void:
 	var overworld_music = get_node_or_null("/root/OverworldMusic")
 
 	# ── Final boss win → end credits ────────────────────────────────────
-	if fish_id == "final_boss" and _caught_successfully:
+	if fish_id == "lord_mavras_boss" and _caught_successfully:
 		if overworld_music:
 			overworld_music.on_exit_rhythm_level()
 		ScreenTransition.transition_to_scene("res://scenes/credits/end_credits.tscn")

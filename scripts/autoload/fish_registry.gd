@@ -12,10 +12,10 @@ const FISH_DATA: Array = [
 	{
 		"area": "Tutorial Lake",
 		"fish": [
-			{ "fish_id": "lyonesse_fish",              "display_name": "Lyonesse Fish" },
-			{ "fish_id": "grand_project_children_fish", "display_name": "Grand Project Children Fish" },
-			{ "fish_id": "yellow_forest_fish",         "display_name": "Yellow Forest Fish" },
-			{ "fish_id": "rolling_at_5_fish",          "display_name": "Rolling at 5-210 Fish" },
+			{ "fish_id": "lyonesse_fish",              "display_name": "Trout" },
+			{ "fish_id": "grand_project_children_fish", "display_name": "Grandfin" },
+			{ "fish_id": "yellow_forest_fish",         "display_name": "Yellow Perch" },
+			{ "fish_id": "rolling_at_5_fish",          "display_name": "Bass" },
 		]
 	},
 	# ── Intersection Area ────────────────────────────────────────────────
@@ -23,8 +23,8 @@ const FISH_DATA: Array = [
 	{
 		"area": "Intersection Area",
 		"fish": [
-			{ "fish_id": "new_hope_fish",               "display_name": "New Hope Fish" },
-			{ "fish_id": "grand_project_mexican_fish",  "display_name": "Grand Project Mexican Fish" },
+			{ "fish_id": "new_hope_fish",               "display_name": "Goldfin" },
+			{ "fish_id": "grand_project_mexican_fish",  "display_name": "Guitarfish" },
 		]
 	},
 	# ── Fjord Area ───────────────────────────────────────────────────────
@@ -32,8 +32,8 @@ const FISH_DATA: Array = [
 	{
 		"area": "Fjord Area",
 		"fish": [
-			{ "fish_id": "markalo_disco_fish",          "display_name": "Markalo Goes to the Disco Fish" },
-			{ "fish_id": "rgmp_01_fish",                "display_name": "Rgmp_01 Fish" },
+			{ "fish_id": "markalo_disco_fish",          "display_name": "Neonfin" },
+			{ "fish_id": "rgmp_01_fish",                "display_name": "R-Gill" },
 		]
 	},
 	# ── Fjord Bosses ─────────────────────────────────────────────────────
@@ -41,9 +41,9 @@ const FISH_DATA: Array = [
 	{
 		"area": "Fjord Bosses",
 		"fish": [
-			{ "fish_id": "child_nightmare_boss",        "display_name": "Child Nightmare Boss" },
-			{ "fish_id": "rgmp_08_boss",                "display_name": "Rgmp_08 Boss" },
-			{ "fish_id": "humble_match_boss",           "display_name": "Humble Match Boss" },
+			{ "fish_id": "child_nightmare_boss",        "display_name": "Dreadfish" },
+			{ "fish_id": "rgmp_08_boss",                "display_name": "Byte Bass" },
+			{ "fish_id": "humble_match_boss",           "display_name": "Humble Perch" },
 		]
 	},
 	# ── Quarry Area ──────────────────────────────────────────────────────
@@ -51,8 +51,8 @@ const FISH_DATA: Array = [
 	{
 		"area": "Quarry Area",
 		"fish": [
-			{ "fish_id": "rgmp_02_fish",                "display_name": "Rgmp_02 Fish" },
-			{ "fish_id": "rgmp_03_fish",                "display_name": "Rgmp_03 Fish" },
+			{ "fish_id": "rgmp_02_fish",                "display_name": "Stonefish" },
+			{ "fish_id": "rgmp_03_fish",                "display_name": "Iron Bass" },
 		]
 	},
 	# ── Quarry Bosses ────────────────────────────────────────────────────
@@ -60,7 +60,7 @@ const FISH_DATA: Array = [
 	{
 		"area": "Quarry Bosses",
 		"fish": [
-			{ "fish_id": "rgmp_05_boss",                "display_name": "Rgmp_05 Boss" },
+			{ "fish_id": "rgmp_05_boss",                "display_name": "Crusherfish" },
 		]
 	},
 	# ── Delta Area ───────────────────────────────────────────────────────
@@ -68,11 +68,11 @@ const FISH_DATA: Array = [
 	{
 		"area": "Delta Area",
 		"fish": [
-			{ "fish_id": "tunetank_medieval_fish",      "display_name": "Tunetank Medieval Festive Fish" },
-			{ "fish_id": "paulyudin_happy_fish",        "display_name": "Paulyudin Happy Fish" },
-			{ "fish_id": "rgmp_04_fish",                "display_name": "Rgmp_04 Fish" },
-			{ "fish_id": "rgmp_06_fish",                "display_name": "Rgmp_06 Fish" },
-			{ "fish_id": "rgmp_07_fish",                "display_name": "Rgmp_07 Fish" },
+			{ "fish_id": "tunetank_medieval_fish",      "display_name": "Tuna" },
+			{ "fish_id": "paulyudin_happy_fish",        "display_name": "Surffin" },
+			{ "fish_id": "rgmp_04_fish",                "display_name": "Shorejaw" },
+			{ "fish_id": "rgmp_06_fish",                "display_name": "Coralback" },
+			{ "fish_id": "rgmp_07_fish",                "display_name": "Ragefin" },
 		]
 	},
 	# ── Delta Bosses ─────────────────────────────────────────────────────
@@ -80,7 +80,7 @@ const FISH_DATA: Array = [
 	{
 		"area": "Delta Bosses",
 		"fish": [
-			{ "fish_id": "lord_mavras_boss",                "display_name": "Lord Mavras Boss (Final)" },
+			{ "fish_id": "lord_mavras_boss",                "display_name": "Lordscale" },
 		]
 	},
 ]

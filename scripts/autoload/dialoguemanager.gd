@@ -210,6 +210,41 @@ var dialogue: Dictionary = {
 			"The far end of the delta. You know where to go.",
 		],
 	},
+
+	# ── EVILFROG (Secret Boss NPC, tutorial lake) ─────────────────────────────────
+	"evilfrog": {
+		"pre": [
+			"How did you get back here?",
+		],
+		"complete": [
+			# q15 complete: Player has finished the game and discovered the secret boss.
+			"So you've finally made it this far.",
+			"You've caught nearly every fish. You've conquered the waters.",
+			"And somehow... you even defeated the Beast at the End of the World.",
+			"But you were never the greatest fisher on these waters.",
+			"That title belongs to me.",
+			"I've watched you from the shadows, waiting for someone worthy.",
+			"And now you've proven yourself.",
+			"So what do you say, fisher?",
+			"One final showdown. You and me.",
+			"No quests. No running. No second chances.",
+			"Let's see what you're really made of.",
+		],
+		"waiting": [
+			"You came all this way. Don't tell me you're afraid.",
+			"I've been waiting for a worthy opponent.",
+		],
+		"q16_done": [
+			# q16 complete: Beat the Secret Boss.
+			"Impossible...",
+			"You actually defeated me.",
+			"Perhaps you really are the greatest fisher after all.",
+		],
+		"idle": [
+			"Come back when you're ready for the final showdown.",
+		],
+	},
+
 }
 
 # ========================================
@@ -243,7 +278,7 @@ func start_dialogue(npc_id: String) -> void:
 	])
 
 	var lines: Array = []
-
+	
 	# ── Is this NPC relevant to the current quest? ────────────────────────
 	if QuestManager.is_talk_quest_for(npc_id):
 		# Current quest is "talk to this NPC" — talking completes it.
@@ -283,6 +318,9 @@ func start_dialogue(npc_id: String) -> void:
 		else:
 			lines = npc.get("pre", [])
 			print_debug("[Dialogue] NPC not yet relevant — showing pre lines")
+			
+	if npc_id == "evilfrog" and q == "q16":
+		lines = npc.get("complete", [])
 
 	if lines.is_empty():
 		print_debug("[Dialogue] WARNING: no lines resolved for %s" % npc_id)
@@ -333,6 +371,9 @@ func end_dialogue() -> void:
 func has_new_lines(npc_id: String) -> bool:
 	var q = QuestManager.current_quest_id
 	var quest = QuestManager.quests.get(q, null)
+	
+	if npc_id == "evilfrog" and q == "q16":
+		return true
 
 	# Talk quest pointing at this NPC — always has something.
 	if QuestManager.is_talk_quest_for(npc_id):

@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://bxa7vkfck6ybn"]
+[gd_scene load_steps=55 format=3 uid="uid://bxa7vkfck6ybn"]
 
 [ext_resource type="Script" uid="uid://b54jrqyjgxk7s" path="res://scripts/levels/tutorial_level.gd" id="1_j1cte"]
 [ext_resource type="Script" uid="uid://0sijhong0njw" path="res://addons/zylann.hterrain/hterrain.gd" id="2_ca3h6"]
@@ -20,12 +20,14 @@
 [ext_resource type="PackedScene" uid="uid://bbnav5dlmcc3r" path="res://scenes/overworld/interactableObjects/dock.tscn" id="17_ywjkn"]
 [ext_resource type="Script" uid="uid://0rwk7tajftlx" path="res://scripts/npcs/npc.gd" id="18_c03w6"]
 [ext_resource type="PackedScene" uid="uid://bbju2045aprj7" path="res://scenes/overworld/SecretBoss.tscn" id="18_igjvj"]
+[ext_resource type="Script" uid="uid://c0kp02mee7xja" path="res://scenes/overworld/terrain/SecretNPC.gd" id="19_o54yb"]
 [ext_resource type="PackedScene" uid="uid://blo0u5bipu4m" path="res://scenes/overworld/environmentObjects/trees/tree.tscn" id="19_s87os"]
 [ext_resource type="Texture2D" uid="uid://c2ntpig1e4d1p" path="res://assets/ui/enter_prompt.png" id="20_3a54u"]
 [ext_resource type="Texture2D" uid="uid://cqvxgf0tkkyqo" path="res://assets/ui/Popup_Red.png" id="20_cdd1p"]
 [ext_resource type="PackedScene" uid="uid://ddxlcvb61af8h" path="res://scenes/overworld/environmentObjects/trees/treeFat.tscn" id="21_3ddkj"]
 [ext_resource type="PackedScene" uid="uid://bfx118gr3twcw" path="res://scenes/overworld/environmentObjects/trees/treeCone.tscn" id="22_77g0c"]
 [ext_resource type="PackedScene" uid="uid://81q13ru41tle" path="res://scenes/overworld/environmentObjects/trees/treeConeOrange.tscn" id="23_38p3g"]
+[ext_resource type="Script" uid="uid://bmlq8dtanjnos" path="res://scenes/overworld/environmentObjects/rocks/rock_wall.gd" id="24_qmw0a"]
 [ext_resource type="PackedScene" uid="uid://bx4s0du0mddf1" path="res://scenes/overworld/environmentObjects/rocks/rockWall.tscn" id="25_owl05"]
 [ext_resource type="PackedScene" uid="uid://bl2v6k16pm4qj" path="res://scenes/ui/inventoryUI.tscn" id="27_1kwnl"]
 [ext_resource type="PackedScene" uid="uid://b0djdglch8rvh" path="res://scenes/ui/tutorialUI.tscn" id="30_5aefc"]
@@ -106,6 +108,8 @@ script = ExtResource("17_cdd1p")
 scene_path = "uid://rhbsektkn7ww"
 metadata/_custom_type_script = "uid://ce4v05iayj5lp"
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_c03w6"]
+
 [sub_resource type="Resource" id="Resource_cdd1p"]
 script = ExtResource("17_cdd1p")
 scene_path = "uid://b2wfv8d8difg7"
@@ -122,8 +126,6 @@ script = ExtResource("17_cdd1p")
 scene_path = "uid://bw4j6hss1crai"
 chance = 50.0
 metadata/_custom_type_script = "uid://ce4v05iayj5lp"
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_c03w6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uanvt"]
 size = Vector3(4.1674805, 11.993042, 135.29254)
@@ -213,6 +215,19 @@ spawn_radius = 1.0
 spawn_delay = 10.0
 require_quest_id = "q2"
 rhythm_levels = Array[ExtResource("17_cdd1p")]([SubResource("Resource_1it6v")])
+
+[node name="DialogueTrigger" type="Node3D" parent="FishSpawners/SecretWaterSpawner" node_paths=PackedStringArray("dialogueUI", "questPopup")]
+script = ExtResource("19_o54yb")
+npc_id = "evilfrog"
+dialogueUI = NodePath("../../../dialogue_ui")
+questPopup = NodePath("../../../assignment_popup_ui")
+
+[node name="Area3D" type="Area3D" parent="FishSpawners/SecretWaterSpawner/DialogueTrigger"]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+
+[node name="Quest16" type="CollisionShape3D" parent="FishSpawners/SecretWaterSpawner/DialogueTrigger/Area3D"]
+transform = Transform3D(4.81, 0, 0, 0, 4.81, 0, 0, 0, 4.81, 0, -0.35, 0)
+shape = SubResource("SphereShape3D_c03w6")
 
 [node name="Quest2" type="Node3D" parent="FishSpawners" groups=["quest_objectives"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 213.31146, 5, 334.33908)
@@ -819,6 +834,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 726.0782, 8.4203825, 798.4181
 
 [node name="RockWall" parent="Enviorment/Rocks" instance=ExtResource("25_owl05")]
 transform = Transform3D(0.9788674, 0, -0.20449604, 0, 1, 0, 0.20449604, 0, 0.9788674, 690.7935, 2.6940765, 265.66217)
+script = ExtResource("24_qmw0a")
 
 [node name="Buildings" type="Node3D" parent="Enviorment"]
 

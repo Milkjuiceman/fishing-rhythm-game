@@ -22,7 +22,7 @@ signal active_quests_changed(quests)
 const QUEST_ORDER: Array = [
 	"q1","q2","q3","q4","q5",
 	"q6","q7","q8","q9","q10",
-	"q11","q12","q13","q14","q15"
+	"q11","q12","q13","q14","q15","q16"
 ]
 
 var quests: Dictionary = {
@@ -141,6 +141,15 @@ var quests: Dictionary = {
 		"hint": "Defeat the final boss at the end of the delta.",
 		"type": "catch_in_area",
 		"check_area": "Delta Bosses",
+		"goal": 1,
+	},
+	# ── Secret Boss ───────────────────────────────────────────────────────
+	"q16": {
+		"title": "Something still Lurks",
+		"description": "Investigate the lake you learned to fish at.",
+		"hint": "Find a seceret fish in the first area.",
+		"type": "talk",
+		"check_area": "Secret Boss",
 		"goal": 1,
 	},
 }
