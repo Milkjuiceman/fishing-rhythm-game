@@ -1,10 +1,9 @@
-[gd_scene load_steps=19 format=3 uid="uid://uytjfr8ssdc8"]
+[gd_scene load_steps=18 format=3 uid="uid://uytjfr8ssdc8"]
 
 [ext_resource type="Script" uid="uid://i1juk7dsw1th" path="res://rhythm/Editor/rhythm_level_editor.gd" id="1_syn7g"]
 [ext_resource type="Script" uid="uid://bo51tsvfo2v28" path="res://rhythm/Editor/editor_judge.gd" id="2_syn7g"]
 [ext_resource type="Script" uid="uid://bwwah5pe5vhvw" path="res://rhythm/music_player.gd" id="3_4r7wg"]
 [ext_resource type="Script" uid="uid://bn6or7oddwbqm" path="res://rhythm/Editor/editor_referee.gd" id="4_syn7g"]
-[ext_resource type="Resource" uid="uid://comkw4lrxqif2" path="res://assets/tracks/charts/Suprise_Impact.tres" id="5_4r7wg"]
 [ext_resource type="Script" uid="uid://bv67824qvweji" path="res://rhythm/Editor/editor_camera_3d.gd" id="6_no61u"]
 [ext_resource type="Script" uid="uid://di61sgnwlebsy" path="res://rhythm/Editor/editor_progress_bar.gd" id="7_syn7g"]
 [ext_resource type="Script" uid="uid://cutbe70v346ck" path="res://rhythm/Editor/edit_display.gd" id="8_4r7wg"]
@@ -55,7 +54,6 @@ script = ExtResource("3_4r7wg")
 
 [node name="Referee" type="Node" parent="MusicPlayer" node_paths=PackedStringArray("music_player", "input_hit", "judge") groups=["Rhythm"]]
 script = ExtResource("4_syn7g")
-chart = ExtResource("5_4r7wg")
 music_player = NodePath("..")
 input_hit = NodePath("../../InputHit")
 judge = NodePath("../../Judge")
@@ -154,14 +152,12 @@ script = ExtResource("9_jdxih")
 [node name="Note_Holder" type="Node3D" parent="."]
 script = ExtResource("10_x0nua")
 place_notes = ExtResource("11_strij")
-chart = ExtResource("5_4r7wg")
 note_speed = 15.0
 
 [node name="InputHit" type="Node" parent="."]
 script = ExtResource("13_asvrw")
 
 [node name="Beat Grid Snapper" parent="." instance=ExtResource("14_74rbk")]
-chart = ExtResource("5_4r7wg")
 
 [connection signal="play_chart_now" from="MusicPlayer/Referee" to="Judge" method="_on_referee_play_chart_now"]
 [connection signal="play_chart_now" from="MusicPlayer/Referee" to="MusicPlayer" method="_on_referee_play_chart_now"]
