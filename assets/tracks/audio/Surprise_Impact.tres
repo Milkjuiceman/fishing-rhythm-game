@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Track" load_steps=2 format=3 uid="uid://w2vicwgcmmak"]
+
+[ext_resource type="Script" uid="uid://cx126bxq1i3do" path="res://rhythm/track_resource.gd" id="1_8pjcb"]
+
+[resource]
+script = ExtResource("1_8pjcb")
+audio_location = &"uid://ckg3e768qw75i"
+artists = "Kaledon"
+title = "Suprise Impact"
+song_length = 260.0
+metadata/_custom_type_script = "uid://cx126bxq1i3do"
