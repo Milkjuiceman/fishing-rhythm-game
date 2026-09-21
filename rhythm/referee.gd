@@ -71,6 +71,8 @@ signal timer_done
 # Whether the player can currently catch a fish
 var catchable := false
 
+var score: int = 0
+
 # ========================================
 # INITIALIZATION
 # ========================================
@@ -120,12 +122,14 @@ func _process(delta: float) -> void:
 	input_hit.fill_frame_state(frame_state)
 	judge.process_and_fill_frame_state(frame_state)
 	process.emit(frame_state)
+	
+	score = frame_state.scorecard.score
 	if catchable and frame_state.enter_key_press and !boss:
 		print("[Referee] Enter pressed — catchable: true, calling _catch_fish")
 		var performance = _calculate_performance()
 		var rarity = _performance_to_rarity(performance)
 		_catch_fish(performance, rarity)
-	elif catchable and frame_state.enter_key_press and frame_state.scorecard.score > ceiling:
+	elif catchable and frame_state.enter_key_press and score > ceiling:
 		var performance = _calculate_performance()
 		var rarity = _performance_to_rarity(performance)
 		_catch_fish(performance, rarity)
@@ -143,7 +147,12 @@ func _on_judge_song_finished() -> void:
 	
 	var performance = _calculate_performance()
 	
-	_catch_fish(performance, _performance_to_rarity(performance))
+	if !boss:
+		_catch_fish(performance, _performance_to_rarity(performance))
+	elif score > ceiling:
+		_catch_fish(performance, _performance_to_rarity(performance))
+	else:
+		_on_catch_failed()
 
 # Handles bar depletion — uses same exit path as win but with empty rarity (no fish awarded)
 func _on_catch_failed() -> void:

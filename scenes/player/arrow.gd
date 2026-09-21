@@ -57,7 +57,7 @@ func get_quest_location(quest_id: String) -> Vector3:
 			if scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
 			else:
-				return get_objective("ChadNPC").global_position
+				return get_objective("BobNPC").global_position
 		"q8":
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/lake_intersection.tscn":
@@ -105,7 +105,7 @@ func get_quest_location(quest_id: String) -> Vector3:
 				return get_objective("IntersectionArea3").global_position
 			elif scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
-			return get_objective("BobNPC").global_position
+			return get_objective("ChadNPC").global_position
 		"q14":
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/fjord_area.tscn":
