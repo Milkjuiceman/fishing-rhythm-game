@@ -41,6 +41,7 @@ var water_surface_y: float = 5.0
 
 var spawnable: bool = false
 var first_quest_started
+var secret_boss_dialogue: bool = true
 signal first_quest_assigned
 
 # Scene transition tracking

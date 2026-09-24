@@ -48,31 +48,55 @@ func get_quest_location(quest_id: String) -> Vector3:
 			else:
 				return get_objective("PrimateLeaderNPC").global_position
 		"q6":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
+			if is_visible_in_tree():
+				fish_not.show()
+				self.hide()
 			return global_position
 		"q7":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
 			else:
 				return get_objective("BobNPC").global_position
 		"q8":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/lake_intersection.tscn":
 				return get_objective("FjordArea").global_position
 			elif scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
+			if is_visible_in_tree():
+				fish_not.show()
+				self.hide()
 			return global_position
 		"q9":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/lake_intersection.tscn":
 				return get_objective("FjordArea").global_position
 			elif scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
+			if is_visible_in_tree():
+				fish_not.show()
+				self.hide()
 			return global_position
 		"q10":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/fjord_area.tscn":
 				return get_objective("IntersectionArea2").global_position
@@ -80,6 +104,9 @@ func get_quest_location(quest_id: String) -> Vector3:
 				return get_objective("IntersectionArea1").global_position
 			return get_objective("GeorgeNPC").global_position
 		"q11":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/fjord_area.tscn":
 				return get_objective("IntersectionArea2").global_position
@@ -87,8 +114,14 @@ func get_quest_location(quest_id: String) -> Vector3:
 				return get_objective("MineArea").global_position
 			elif scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
+			if is_visible_in_tree():
+				fish_not.show()
+				self.hide()
 			return global_position
 		"q12":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/fjord_area.tscn":
 				return get_objective("IntersectionArea2").global_position
@@ -98,6 +131,9 @@ func get_quest_location(quest_id: String) -> Vector3:
 				return get_objective("IntersectionArea1").global_position
 			return get_objective("MineBossSpawner").global_position
 		"q13":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/fjord_area.tscn":
 				return get_objective("IntersectionArea2").global_position
@@ -107,6 +143,9 @@ func get_quest_location(quest_id: String) -> Vector3:
 				return get_objective("IntersectionArea1").global_position
 			return get_objective("ChadNPC").global_position
 		"q14":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/fjord_area.tscn":
 				return get_objective("IntersectionArea2").global_position
@@ -116,8 +155,14 @@ func get_quest_location(quest_id: String) -> Vector3:
 				return get_objective("DeltaArea").global_position
 			elif scene_path == "res://scenes/overworld/terrain/tutorial_lake.tscn":
 				return get_objective("IntersectionArea1").global_position
+			if is_visible_in_tree():
+				fish_not.show()
+				self.hide()
 			return global_position
 		"q15":
+			if not is_visible_in_tree():
+				fish_not.hide()
+				self.show()
 			scene_path = get_tree().current_scene.scene_file_path
 			if scene_path == "res://scenes/overworld/terrain/fjord_area.tscn":
 				return get_objective("IntersectionArea2").global_position
@@ -141,11 +186,3 @@ func get_objective(objective_name: String) -> Node3D:
 			return objective
 			
 	return null
-	
-func toggle_notification() -> void:
-	if is_visible_in_tree():
-		fish_not.show()
-		self.hide()
-	else:
-		fish_not.hide()
-		self.show()

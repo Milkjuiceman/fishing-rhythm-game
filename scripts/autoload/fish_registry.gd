@@ -75,12 +75,13 @@ const FISH_DATA: Array = [
 			{ "fish_id": "rgmp_07_fish",                "display_name": "Ragefin" },
 		]
 	},
-	# ── Delta Bosses ─────────────────────────────────────────────────────
-	# Scenes: Delta5 (Rgmp_07), finalfish (fish_2 / Lord Mavras)
+	# ── Delta Boss ─────────────────────────────────────────────────────
+	# Scenes: tut_area_secret (Suprise Impact), finalfish (fish_2 / Lord Mavras)
 	{
-		"area": "Delta Bosses",
+		"area": "Final Bosses",
 		"fish": [
 			{ "fish_id": "lord_mavras_boss",                "display_name": "Lordscale" },
+			{ "fish_id": "evil_frog",                       "display_name": "Evil Frog" },
 		]
 	},
 ]

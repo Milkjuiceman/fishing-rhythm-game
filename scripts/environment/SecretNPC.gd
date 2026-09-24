@@ -9,15 +9,17 @@ class_name SecretNPC
 @onready var interaction_area: Area3D = $Area3D
 @onready var indicator: Sprite3D = $Indicator if has_node("Indicator") else null
 
+
 # ========================================
 # READY
 # ========================================
 
 func _ready() -> void:
-	interaction_area.body_entered.connect(_on_body_entered)
-	QuestManager.quest_started.connect(_on_quest_assigned)
-	QuestManager.active_quests_changed.connect(_update_indicator)
-	_set_indicator(DialogueManager.has_new_lines(npc_id))
+	if GameStateManager.secret_boss_dialogue:
+		interaction_area.body_entered.connect(_on_body_entered)
+		QuestManager.quest_started.connect(_on_quest_assigned)
+		QuestManager.active_quests_changed.connect(_update_indicator)
+		_set_indicator(DialogueManager.has_new_lines(npc_id))
 
 # ========================================
 # PROCESS
@@ -48,6 +50,8 @@ func _on_body_entered(body: Node3D) -> void:
 
 	if not DialogueManager.active and DialogueManager.has_new_lines(npc_id):
 		DialogueManager.start_dialogue(npc_id)
+		interaction_area.queue_free()
+		GameStateManager.secret_boss_dialogue = false
 
 # ========================================
 # HELPERS

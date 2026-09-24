@@ -49,8 +49,13 @@ func _refresh(_items: Dictionary) -> void:
 		var block: Array = []
 		block.append({ "type": "header", "text": "— %s —" % area_data["area"] })
 		for fish in area_data["fish"]:
-			var count = InventoryManager.get_fish_count(fish["fish_id"])
-			block.append({ "type": "fish", "text": "%s x%d" % [fish["display_name"], count], "caught": count > 0 })
+			if fish["fish_id"] == "evil_frog" && 1 <= InventoryManager.get_fish_count(fish["fish_id"]):
+				var count = InventoryManager.get_fish_count(fish["fish_id"])
+				block.append({ "type": "fish", "text": "%s x%d" % [fish["display_name"], count], "caught": count > 0 })
+			elif fish["fish_id"] != "evil_frog":
+				var count = InventoryManager.get_fish_count(fish["fish_id"])
+				block.append({ "type": "fish", "text": "%s x%d" % [fish["display_name"], count], "caught": count > 0 })
+			
 		blocks.append(block)
 
 	# Outer HBoxContainer fills the full width and height
